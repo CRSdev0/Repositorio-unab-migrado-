@@ -1,0 +1,620 @@
+{
+  "proyecto": "El Asador · recuperación XP9",
+  "codigo_backend_auditado": "83e7be6",
+  "inicio_utc": "2026-12-09T01:54:57.538091+00:00",
+  "entorno": {
+    "sistema": "Windows",
+    "python": "3.13.5",
+    "alcance": "localhost y bases MongoDB temporales"
+  },
+  "estado": "ok",
+  "suites": [
+    {
+      "script": "test_integration.py",
+      "codigo_salida": 0,
+      "duracion_s": 100.851,
+      "comprobaciones_anunciadas": [
+        "Configurar Vault",
+        "Crear política de solo lectura para gateway",
+        "Emitir credencial limitada para gateway",
+        "Gateway lee su ruta Vault",
+        "Gateway no puede escribir en Vault",
+        "Guardar secreto de reservas por separado",
+        "Gateway no puede leer el secreto de reservas",
+        "Guardar secreto de confirmación de pago por separado",
+        "Gateway no puede leer el secreto de confirmación de pago",
+        "Catálogo público",
+        "Credencial de catálogo no da acceso a las reservas",
+        "Gateway no publica reservas",
+        "Pedidos requieren sesión",
+        "GraphQL requiere sesión",
+        "GraphQL interno rechaza acceso directo",
+        "Ruta interna no publicada",
+        "Simular fallo de clientes",
+        "Registro incompleto rechazado",
+        "Cuenta incompleta no inicia sesión",
+        "Restaurar secreto de clientes",
+        "Reintentar registro incompleto",
+        "Cuenta recuperada inicia sesión",
+        "Cerrar sesión de recuperación",
+        "Registro",
+        "Correo duplicado",
+        "Contraseña incorrecta",
+        "Login",
+        "Perfil propio",
+        "Cliente no administra catálogo",
+        "Cliente no puede ajustar stock",
+        "Segundo registro",
+        "Segunda sesión",
+        "Crear pedido",
+        "El listado incluye el pedido persistido",
+        "Reintento idempotente",
+        "Una reserva descuenta dos unidades incluso tras reintentar",
+        "Reuso de clave con otros datos",
+        "Cabeceras de identidad falsas ignoradas",
+        "GraphQL agrega pedido y producto",
+        "GraphQL consulta ajena",
+        "Límite de consultas GraphQL",
+        "Otro cliente no puede pagar el pedido",
+        "Pago de prueba",
+        "Pago repetido idempotente",
+        "Estado de pedido",
+        "Cliente no cambia estado administrativo",
+        "Pedido pagado no se cancela",
+        "Crear pedido cancelable",
+        "Cancelar pedido propio",
+        "Pedido cancelado no admite pago",
+        "Sesión de administrador",
+        "Cancelación repetida idempotente",
+        "El pago no devuelve stock y la cancelación repetida lo devuelve una sola vez",
+        "Stock negativo rechazado",
+        "Stock fraccionario rechazado",
+        "Admin marca producto agotado",
+        "Stock insuficiente en el segundo producto",
+        "Stock insuficiente en el segundo producto",
+        "Compensación devuelve la primera reserva y oculta el pedido fallido",
+        "Producto agotado no aparece en detalle público",
+        "Admin repone una unidad",
+        "Dos compras concurrentes por la última unidad devuelven 201 y 409",
+        "La última unidad se puede liberar",
+        "Restablecer segundo producto",
+        "Agrupar producto repetido",
+        "No se puede borrar un producto con una reserva activa",
+        "Cancelar con Inventory caído conserva la liberación pendiente",
+        "El stock reservado persiste tras reiniciar Inventory",
+        "Reintentar liberación pendiente",
+        "Crear pedido para validar rechazo de pago",
+        "Confirmación de pago requiere credencial técnica",
+        "Rechazo de pago idempotente",
+        "Rechazo de pago idempotente",
+        "Transición inválida de pedido",
+        "Estado EN_PREPARACION",
+        "Estado EN_CAMINO",
+        "Estado ENTREGADO",
+        "Administrar disponibilidad",
+        "Editar el catálogo conserva el stock",
+        "Catálogo público no muestra deshabilitados",
+        "Producto deshabilitado no es público",
+        "Administración ve productos completos",
+        "Producto no disponible",
+        "Migración inicializa solo registros sin stock y puede repetirse",
+        "Sesión persiste tras reiniciar Auth Service",
+        "Cerrar sesión",
+        "Sesión revocada",
+        "Inventario no disponible",
+        "Auth Service no disponible",
+        "Vault no disponible"
+      ],
+      "comprobaciones_http": [
+        {
+          "caso": "Configurar Vault",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Crear política de solo lectura para gateway",
+          "esperado": 204,
+          "observado": 204,
+          "ok": true
+        },
+        {
+          "caso": "Emitir credencial limitada para gateway",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Gateway lee su ruta Vault",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Gateway no puede escribir en Vault",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Guardar secreto de reservas por separado",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Gateway no puede leer el secreto de reservas",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Guardar secreto de confirmación de pago por separado",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Gateway no puede leer el secreto de confirmación de pago",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Catálogo público",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Credencial de catálogo no da acceso a las reservas",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Gateway no publica reservas",
+          "esperado": 404,
+          "observado": 404,
+          "ok": true
+        },
+        {
+          "caso": "Pedidos requieren sesión",
+          "esperado": 401,
+          "observado": 401,
+          "ok": true
+        },
+        {
+          "caso": "GraphQL requiere sesión",
+          "esperado": 401,
+          "observado": 401,
+          "ok": true
+        },
+        {
+          "caso": "GraphQL interno rechaza acceso directo",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Ruta interna no publicada",
+          "esperado": 404,
+          "observado": 404,
+          "ok": true
+        },
+        {
+          "caso": "Simular fallo de clientes",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Registro incompleto rechazado",
+          "esperado": 503,
+          "observado": 503,
+          "ok": true
+        },
+        {
+          "caso": "Cuenta incompleta no inicia sesión",
+          "esperado": 401,
+          "observado": 401,
+          "ok": true
+        },
+        {
+          "caso": "Restaurar secreto de clientes",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Reintentar registro incompleto",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "Cuenta recuperada inicia sesión",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Cerrar sesión de recuperación",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Registro",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "Correo duplicado",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Contraseña incorrecta",
+          "esperado": 401,
+          "observado": 401,
+          "ok": true
+        },
+        {
+          "caso": "Login",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Perfil propio",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Cliente no administra catálogo",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Cliente no puede ajustar stock",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Segundo registro",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "Segunda sesión",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Crear pedido",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "El listado incluye el pedido persistido",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Reintento idempotente",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "Reuso de clave con otros datos",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Cabeceras de identidad falsas ignoradas",
+          "esperado": 404,
+          "observado": 404,
+          "ok": true
+        },
+        {
+          "caso": "GraphQL agrega pedido y producto",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "GraphQL consulta ajena",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Otro cliente no puede pagar el pedido",
+          "esperado": 404,
+          "observado": 404,
+          "ok": true
+        },
+        {
+          "caso": "Pago de prueba",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "Pago repetido idempotente",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "Estado de pedido",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Cliente no cambia estado administrativo",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Pedido pagado no se cancela",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Crear pedido cancelable",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "Cancelar pedido propio",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Pedido cancelado no admite pago",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Sesión de administrador",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Cancelación repetida idempotente",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Stock negativo rechazado",
+          "esperado": 422,
+          "observado": 422,
+          "ok": true
+        },
+        {
+          "caso": "Stock fraccionario rechazado",
+          "esperado": 422,
+          "observado": 422,
+          "ok": true
+        },
+        {
+          "caso": "Admin marca producto agotado",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Stock insuficiente en el segundo producto",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Stock insuficiente en el segundo producto",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Producto agotado no aparece en detalle público",
+          "esperado": 404,
+          "observado": 404,
+          "ok": true
+        },
+        {
+          "caso": "Admin repone una unidad",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "La última unidad se puede liberar",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Restablecer segundo producto",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Agrupar producto repetido",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "No se puede borrar un producto con una reserva activa",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Cancelar con Inventory caído conserva la liberación pendiente",
+          "esperado": 503,
+          "observado": 503,
+          "ok": true
+        },
+        {
+          "caso": "Reintentar liberación pendiente",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Crear pedido para validar rechazo de pago",
+          "esperado": 201,
+          "observado": 201,
+          "ok": true
+        },
+        {
+          "caso": "Confirmación de pago requiere credencial técnica",
+          "esperado": 403,
+          "observado": 403,
+          "ok": true
+        },
+        {
+          "caso": "Rechazo de pago idempotente",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Rechazo de pago idempotente",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Transición inválida de pedido",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Estado EN_PREPARACION",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Estado EN_CAMINO",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Estado ENTREGADO",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Administrar disponibilidad",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Catálogo público no muestra deshabilitados",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Producto deshabilitado no es público",
+          "esperado": 404,
+          "observado": 404,
+          "ok": true
+        },
+        {
+          "caso": "Administración ve productos completos",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Producto no disponible",
+          "esperado": 409,
+          "observado": 409,
+          "ok": true
+        },
+        {
+          "caso": "Sesión persiste tras reiniciar Auth Service",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Cerrar sesión",
+          "esperado": 200,
+          "observado": 200,
+          "ok": true
+        },
+        {
+          "caso": "Sesión revocada",
+          "esperado": 401,
+          "observado": 401,
+          "ok": true
+        },
+        {
+          "caso": "Inventario no disponible",
+          "esperado": 503,
+          "observado": 503,
+          "ok": true
+        },
+        {
+          "caso": "Auth Service no disponible",
+          "esperado": 503,
+          "observado": 503,
+          "ok": true
+        },
+        {
+          "caso": "Vault no disponible",
+          "esperado": 503,
+          "observado": 503,
+          "ok": true
+        }
+      ],
+      "estado": "ok"
+    },
+    {
+      "script": "test_recuperacion.py",
+      "codigo_salida": 0,
+      "duracion_s": 4.822,
+      "comprobaciones_anunciadas": [],
+      "casos_verificados": [
+        "Se pierde la segunda respuesta y falla la devolución: HTTP 503, stock 8/8, COMPENSANDO",
+        "Reinicio de Orders: stock 10/10 recuperado sin otra solicitud del cliente",
+        "Creación interrumpida y vencida: la reserva huérfana se devuelve",
+        "Falla la escritura de confirmación: HTTP 503, stock restituido a 10/10",
+        "MongoDB confirma aunque se pierde su respuesta: HTTP 201, se conserva la reserva",
+        "Pago histórico con ID en ambas grafías: HTTP 201 y 201, un solo pago"
+      ],
+      "estado": "ok"
+    }
+  ]
+}

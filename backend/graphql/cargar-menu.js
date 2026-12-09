@@ -7,7 +7,11 @@ async function cargarMenu() {
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
   // No sobrescribir productos existentes: solo insertar los números que falten.
   for (const producto of menu) {
-    await Producto.updateOne({ numero: producto.numero }, { $setOnInsert: producto }, { upsert: true });
+    await Producto.updateOne(
+      { numero: producto.numero },
+      { $setOnInsert: { ...producto, stock: 20 } },
+      { upsert: true }
+    );
   }
   console.log('Productos iniciales cargados.');
 }

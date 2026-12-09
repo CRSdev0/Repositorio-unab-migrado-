@@ -157,6 +157,7 @@ ROUTES = [
     (r"productos", {"GET": "public", "POST": "admin"}, "inventory"),
     (r"admin/productos", {"GET": "admin"}, "inventory"),
     (r"productos/[0-9a-fA-F]{24}", {"GET": "public", "PUT": "admin", "DELETE": "admin"}, "inventory"),
+    (r"productos/[0-9a-fA-F]{24}/stock", {"PATCH": "admin"}, "inventory"),
     (r"clientes/me", {"GET": "user", "PUT": "user"}, "clients"),
     (r"pedidos", {"GET": "user", "POST": "user"}, "orders"),
     (r"pedidos/[0-9a-fA-F]{24}", {"GET": "user"}, "orders"),
@@ -199,7 +200,8 @@ async def proxy(path: str, request: Request, session_token: str | None = Cookie(
     r = await solicitar(request.method, f"{TARGETS[target]}/{backend_path}",
                          params=params, content=await request.body(), headers=headers)
     if politica == "public" and target == "inventory" and path != "productos" and r.status_code == 200:
-        if not r.json().get("disponible", True):
+        producto = r.json()
+        if not producto["disponible"] or producto["stock"] == 0:
             raise HTTPException(status_code=404, detail="Producto no encontrado")
     response_headers = {"content-type": r.headers["content-type"]} if "content-type" in r.headers else {}
     return Response(content=r.content, status_code=r.status_code, headers=response_headers)

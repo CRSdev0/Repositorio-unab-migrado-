@@ -1,0 +1,60 @@
+Backend El Asador | base local 519babd | 2026-12-05
+Comando: .\.venv\Scripts\python.exe tests/test_integration.py
+Procesos y bases temporales locales.
+
+Configurar Vault: OK
+Página Mis pedidos servida por gateway: OK
+Script Mis pedidos servido por gateway: OK
+Catálogo público: OK
+Pedidos requieren sesión: OK
+GraphQL requiere sesión: OK
+GraphQL interno rechaza acceso directo: OK
+Ruta interna no publicada: OK
+Simular fallo de clientes: OK
+Registro incompleto rechazado: OK
+Cuenta incompleta no inicia sesión: OK
+Restaurar secreto de clientes: OK
+Reintentar registro incompleto: OK
+Cuenta recuperada inicia sesión: OK
+Cerrar sesión de recuperación: OK
+Registro: OK
+Correo duplicado: OK
+Contraseña incorrecta: OK
+Login: OK
+Perfil propio: OK
+Cliente no administra catálogo: OK
+Segundo registro: OK
+Segunda sesión: OK
+Crear pedido: OK
+Mis pedidos consulta MongoDB: OK
+Reintento idempotente: OK
+Reuso de clave con otros datos: OK
+Cabeceras de identidad falsas ignoradas: OK
+GraphQL agrega pedido y producto: OK
+GraphQL consulta ajena: OK
+Límite de consultas GraphQL: OK
+Pago de prueba: OK
+Pago repetido idempotente: OK
+Estado de pedido: OK
+Cliente no cambia estado administrativo: OK
+Pedido pagado no se cancela: OK
+Crear pedido cancelable: OK
+Cancelar pedido propio: OK
+Pedido cancelado no admite pago: OK
+Sesión de administrador: OK
+Transición inválida de pedido: OK
+Estado EN_PREPARACION: OK
+Estado EN_CAMINO: OK
+Estado ENTREGADO: OK
+Administrar disponibilidad: OK
+Catálogo público no muestra deshabilitados: OK
+Producto deshabilitado no es público: OK
+Administración ve productos completos: OK
+Producto no disponible: OK
+Sesión persiste tras reiniciar Auth Service: OK
+Cerrar sesión: OK
+Sesión revocada: OK
+Inventario no disponible: OK
+Auth Service no disponible: OK
+Vault no disponible: OK
+Exit code: 0

@@ -1,6 +1,6 @@
 # Contratos principales
 
-Todas las rutas públicas se acceden a través de `http://127.0.0.1:8000`. No hay integración con el frontend. Las rutas autenticadas usan la cookie HttpOnly entregada al iniciar sesión.
+Todas las rutas públicas se acceden a través de `http://127.0.0.1:8000`. Las rutas autenticadas usan la cookie HttpOnly entregada al iniciar sesión.
 
 | Método | Ruta | Acceso | Función |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ Todas las rutas públicas se acceden a través de `http://127.0.0.1:8000`. No ha
 | GET | `/api/productos/{id}` | Público | Consultar un plato disponible |
 | GET | `/api/admin/productos` | Administrador | Consultar todos los platos |
 | POST, PUT, DELETE | `/api/productos` o `/api/productos/{id}` | Administrador | Administrar productos |
+| PATCH | `/api/productos/{id}/stock` | Administrador | Fijar existencias disponibles con `{"stock": 12}` |
 | GET, PUT | `/api/clientes/me` | Sesión | Consultar o modificar el perfil propio |
 | GET, POST | `/api/pedidos` | Sesión | Consultar pedidos o crear uno |
 | GET | `/api/pedidos/{id}` | Propietario o administrador | Consultar pedido |
@@ -30,7 +31,11 @@ Para crear un pedido, enviar la cabecera `Idempotency-Key` con una clave única 
 }
 ```
 
-El servidor obtiene nombre y precio de inventory y calcula el total. Repetir la misma clave y contenido devuelve el mismo pedido; usar la clave con otro contenido devuelve 409. El pedido comienza como `PENDIENTE_PAGO`.
+Inventory devuelve el nombre y precio guardados en la reserva y Orders calcula el total. Los productos repetidos se agrupan. Repetir la misma clave y contenido devuelve el mismo pedido. Usar esa clave con otro contenido devuelve 409.
+
+Un producto se puede comprar si `disponible` es verdadero y quedan suficientes unidades. La edición ordinaria conserva el stock. Un ajuste de stock establece la cantidad disponible sin incluir las unidades ya reservadas y requiere un entero no negativo. Borrar un producto con una reserva activa devuelve 409.
+
+Si falta stock, Orders devuelve 409 después de liberar las unidades ya reservadas del mismo pedido. Si pierde comunicación durante una reserva, registra una compensación y devuelve 503. Orders reintenta la liberación en segundo plano. Si el cliente recibe un 503 sin saber el resultado, debe consultar con la misma clave. Si la respuesta confirma la reversión y pide una clave nueva, puede iniciar otro intento con esa clave. La cancelación es idempotente y libera el stock de un pedido pendiente. Tras un 503 al cancelar, repita sobre el mismo pedido.
 
 Para probar el pago, enviar a `/api/pagos` el cuerpo `{ "pedido_id": "ID_DEL_PEDIDO" }`. La respuesta indica `modo: PRUEBA`: no se realiza ningún cobro. Una vez aprobado el pago de prueba, el administrador puede avanzar el pedido mediante `PATCH /api/pedidos/{id}/estado` con los estados `EN_PREPARACION`, `EN_CAMINO` y `ENTREGADO`, en ese orden.
 
@@ -45,4 +50,4 @@ query Resumen($id: ID!) {
 }
 ```
 
-El gateway GraphQL consulta orders e inventory; si el pedido no pertenece al cliente devuelve `null`. El administrador puede consultar pedidos de otros clientes. Los servicios internos requieren su secreto de comunicación; los valores nunca se incluyen en estos contratos.
+GraphQL consulta Orders e Inventory. Si el pedido no pertenece al cliente, devuelve `null`. El administrador puede consultar pedidos de otros clientes. La reserva y su cierre usan los endpoints privados `PUT /internal/productos/{id}/reservas/{pedido_id}` y `PUT /internal/productos/{id}/reservas/{pedido_id}/{liberar|consumir}`. Inventory comprueba la credencial de Orders para ambas operaciones. La confirmación de pago es interna y requiere una credencial diferente.

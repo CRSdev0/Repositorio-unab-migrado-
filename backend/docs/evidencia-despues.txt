@@ -1,0 +1,98 @@
+El Asador | Recuperación XP9 | 2026-12-07
+Suite integral: python tests/test_integration.py
+Código auditado: 7ef0b02. Bases MongoDB temporales.
+
+Configurar Vault: OK
+Crear política de solo lectura para gateway: OK
+Emitir credencial limitada para gateway: OK
+Gateway lee su ruta Vault: OK
+Gateway no puede escribir en Vault: OK
+Guardar secreto de reservas por separado: OK
+Gateway no puede leer el secreto de reservas: OK
+Guardar secreto de confirmación de pago por separado: OK
+Gateway no puede leer el secreto de confirmación de pago: OK
+Página Mis pedidos servida por gateway: OK
+Script Mis pedidos servido por gateway: OK
+Catálogo público: OK
+Credencial de catálogo no da acceso a las reservas: OK
+Gateway no publica reservas: OK
+Pedidos requieren sesión: OK
+GraphQL requiere sesión: OK
+GraphQL interno rechaza acceso directo: OK
+Ruta interna no publicada: OK
+Simular fallo de clientes: OK
+Registro incompleto rechazado: OK
+Cuenta incompleta no inicia sesión: OK
+Restaurar secreto de clientes: OK
+Reintentar registro incompleto: OK
+Cuenta recuperada inicia sesión: OK
+Cerrar sesión de recuperación: OK
+Registro: OK
+Correo duplicado: OK
+Contraseña incorrecta: OK
+Login: OK
+Perfil propio: OK
+Cliente no administra catálogo: OK
+Cliente no puede ajustar stock: OK
+Segundo registro: OK
+Segunda sesión: OK
+Crear pedido: OK
+Mis pedidos consulta MongoDB: OK
+Reintento idempotente: OK
+Una reserva descuenta dos unidades incluso tras reintentar: OK
+Reuso de clave con otros datos: OK
+Cabeceras de identidad falsas ignoradas: OK
+GraphQL agrega pedido y producto: OK
+GraphQL consulta ajena: OK
+Límite de consultas GraphQL: OK
+Otro cliente no puede pagar el pedido: OK
+Pago de prueba: OK
+Pago repetido idempotente: OK
+Estado de pedido: OK
+Cliente no cambia estado administrativo: OK
+Pedido pagado no se cancela: OK
+Crear pedido cancelable: OK
+Cancelar pedido propio: OK
+Pedido cancelado no admite pago: OK
+Sesión de administrador: OK
+Cancelación repetida idempotente: OK
+El pago no devuelve stock y la cancelación repetida lo devuelve una sola vez: OK
+Stock negativo rechazado: OK
+Stock fraccionario rechazado: OK
+Admin marca producto agotado: OK
+Stock insuficiente en el segundo producto: OK
+Stock insuficiente en el segundo producto: OK
+Compensación devuelve la primera reserva y oculta el pedido fallido: OK
+Producto agotado no aparece en detalle público: OK
+Admin repone una unidad: OK
+Dos compras concurrentes por la última unidad devuelven 201 y 409: OK
+La última unidad se puede liberar: OK
+Restablecer segundo producto: OK
+Agrupar producto repetido: OK
+No se puede borrar un producto con una reserva activa: OK
+Cancelar con Inventory caído conserva la liberación pendiente: OK
+El stock reservado persiste tras reiniciar Inventory: OK
+Reintentar liberación pendiente: OK
+Crear pedido para validar rechazo de pago: OK
+Confirmación de pago requiere credencial técnica: OK
+Rechazo de pago idempotente: OK
+Rechazo de pago idempotente: OK
+Transición inválida de pedido: OK
+Estado EN_PREPARACION: OK
+Estado EN_CAMINO: OK
+Estado ENTREGADO: OK
+Administrar disponibilidad: OK
+Editar el catálogo conserva el stock: OK
+Catálogo público no muestra deshabilitados: OK
+Producto deshabilitado no es público: OK
+Administración ve productos completos: OK
+Producto no disponible: OK
+Migración inicializa solo registros sin stock y puede repetirse: OK
+Sesión persiste tras reiniciar Auth Service: OK
+Cerrar sesión: OK
+Sesión revocada: OK
+Inventario no disponible: OK
+Auth Service no disponible: OK
+Vault no disponible: OK
+Duracion: 65.3 s
+Exit code: 0

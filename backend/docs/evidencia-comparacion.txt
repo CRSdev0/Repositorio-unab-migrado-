@@ -1,0 +1,78 @@
+El Asador | Recuperación XP9 | 2026-12-07
+Comparación: python tests/comparar_versiones.py <ZIP anterior> <ZIP de recuperación>
+Código auditado: 7ef0b02. Bases MongoDB temporales.
+
+
+=== Backend.zip ===
+SHA-256: 2b1f4ede4c2f0cddf9af08006960b062cb3f02353031ea13e17292171546a211
+Configurar Vault: OK
+Catálogo público: OK
+Pedidos requieren sesión: OK
+GraphQL requiere sesión: OK
+GraphQL interno rechaza acceso directo: OK
+Ruta interna no publicada: OK
+Simular fallo de clientes: OK
+Registro incompleto rechazado: OK
+Cuenta incompleta no inicia sesión: OK
+Restaurar secreto de clientes: OK
+Reintentar registro incompleto: OK
+Cuenta recuperada inicia sesión: OK
+Cerrar sesión de recuperación: OK
+Registro: OK
+Correo duplicado: OK
+Contraseña incorrecta: OK
+Login: OK
+Perfil propio: OK
+Cliente no administra catálogo: OK
+Segundo registro: OK
+Segunda sesión: OK
+Catálogo público HTTP 200; stock inicial: sin campo
+Ajustar a una unidad, HTTP 404
+Dos compras concurrentes, HTTP [201, 201]
+Precio de Inventory y GraphQL: verificados; consulta ajena: null
+Cancelar dos veces, HTTP 200 y 200; stock final: sin campo
+La credencial de Gateway consulta montajes de Vault, HTTP 200
+
+=== XP9-auditoria-7ef0b02.zip ===
+SHA-256: 62f8f64b4ec92ba556bc8b80b29c1ef1526e90b91e565a4c0518c7ad9c6eb115
+Configurar Vault: OK
+Crear política de solo lectura para gateway: OK
+Emitir credencial limitada para gateway: OK
+Gateway lee su ruta Vault: OK
+Gateway no puede escribir en Vault: OK
+Guardar secreto de reservas por separado: OK
+Gateway no puede leer el secreto de reservas: OK
+Guardar secreto de confirmación de pago por separado: OK
+Gateway no puede leer el secreto de confirmación de pago: OK
+Página Mis pedidos servida por gateway: OK
+Script Mis pedidos servido por gateway: OK
+Catálogo público: OK
+Credencial de catálogo no da acceso a las reservas: OK
+Gateway no publica reservas: OK
+Pedidos requieren sesión: OK
+GraphQL requiere sesión: OK
+GraphQL interno rechaza acceso directo: OK
+Ruta interna no publicada: OK
+Simular fallo de clientes: OK
+Registro incompleto rechazado: OK
+Cuenta incompleta no inicia sesión: OK
+Restaurar secreto de clientes: OK
+Reintentar registro incompleto: OK
+Cuenta recuperada inicia sesión: OK
+Cerrar sesión de recuperación: OK
+Registro: OK
+Correo duplicado: OK
+Contraseña incorrecta: OK
+Login: OK
+Perfil propio: OK
+Cliente no administra catálogo: OK
+Cliente no puede ajustar stock: OK
+Segundo registro: OK
+Segunda sesión: OK
+Catálogo público HTTP 200; stock inicial: 20
+Ajustar a una unidad, HTTP 200
+Dos compras concurrentes, HTTP [201, 409]
+Precio de Inventory y GraphQL: verificados; consulta ajena: null
+Cancelar dos veces, HTTP 200 y 200; stock final: 1
+La credencial de Gateway consulta montajes de Vault, HTTP 403
+Exit code: 0

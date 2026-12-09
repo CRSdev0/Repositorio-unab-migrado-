@@ -8,7 +8,11 @@ from bson import ObjectId
 from fastapi import Depends, FastAPI, Header, HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field
+from pymongo.collation import Collation
 from pymongo.errors import DuplicateKeyError
+
+
+PEDIDO_SIN_DISTINCION_DE_MAYUSCULAS = Collation(locale="en", strength=2)
 
 
 @asynccontextmanager
@@ -22,6 +26,10 @@ async def lifespan(app: FastAPI):
         await client.admin.command("ping")
         app.state.pagos = client.get_default_database().pagos
         await app.state.pagos.create_index("pedido_id", unique=True)
+        await app.state.pagos.create_index(
+            [("pedido_id", 1), ("user_id", 1)],
+            collation=PEDIDO_SIN_DISTINCION_DE_MAYUSCULAS,
+        )
         yield
     finally:
         client.close()
@@ -58,33 +66,41 @@ def health():
 
 @app.post("/pagos", status_code=201, dependencies=[Depends(verificar_gateway)])
 async def pagar(datos: PagoIn, user_id: str = Depends(identidad)):
+    if not ObjectId.is_valid(datos.pedido_id):
+        raise HTTPException(status_code=400, detail="ID de pedido inválido")
+    pedido_id = str(ObjectId(datos.pedido_id))
     url = os.getenv("ORDERS_URL", "http://127.0.0.1:8111").rstrip("/")
     headers = {"X-Gateway-Secret": os.environ["ORDERS_INTERNAL_SECRET"], "X-Authenticated-User": user_id}
     try:
         async with httpx.AsyncClient(timeout=5.0) as client:
-            pedido_resp = await client.get(f"{url}/pedidos/{datos.pedido_id}", headers=headers)
+            pedido_resp = await client.get(f"{url}/pedidos/{pedido_id}", headers=headers)
             if pedido_resp.status_code == 404:
                 raise HTTPException(status_code=404, detail="Pedido no encontrado")
             if pedido_resp.status_code == 400:
                 raise HTTPException(status_code=400, detail="ID de pedido inválido")
             pedido_resp.raise_for_status()
             pedido = pedido_resp.json()
-            pago = await app.state.pagos.find_one({"pedido_id": datos.pedido_id, "user_id": user_id})
+            filtro_pago = {"pedido_id": pedido_id, "user_id": user_id}
+            # Los registros previos podían guardar el ObjectId con distintas mayúsculas.
+            pago = await app.state.pagos.find_one(
+                filtro_pago, collation=PEDIDO_SIN_DISTINCION_DE_MAYUSCULAS,
+                sort=[("estado", 1), ("_id", 1)],
+            )
             if pago and pago["estado"] == "APROBADO":
                 return salida(pago)
             if not pago:
                 if pedido["estado"] != "PENDIENTE_PAGO":
                     raise HTTPException(status_code=409, detail="El pedido no admite pagos")
-                pago = {"_id": ObjectId(), "pedido_id": datos.pedido_id, "user_id": user_id,
+                pago = {"_id": ObjectId(), **filtro_pago,
                         "monto": pedido["total"], "estado": "PENDIENTE", "fecha": datetime.now(timezone.utc)}
                 try:
                     await app.state.pagos.insert_one(pago)
                 except DuplicateKeyError:
-                    pago = await app.state.pagos.find_one({"pedido_id": datos.pedido_id, "user_id": user_id})
+                    pago = await app.state.pagos.find_one(filtro_pago)
                     if not pago:
                         raise HTTPException(status_code=409, detail="Pago no disponible")
             # El resultado es simulado: no se realiza ningún cobro externo.
-            respuesta = await client.post(f"{url}/internal/pedidos/{datos.pedido_id}/pago",
+            respuesta = await client.post(f"{url}/internal/pedidos/{pedido_id}/pago",
                 headers={"X-Service-Secret": os.environ["PAYMENTS_ORDERS_SECRET"]},
                 json={"estado": "PAGADO", "pago_id": str(pago["_id"])})
             if respuesta.status_code == 409:

@@ -13,8 +13,9 @@ from typing import Annotated
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # El secreto permite comprobar que las solicitudes llegan desde el gateway.
-    if not os.getenv("INTERNAL_GATEWAY_SECRET"):
-        raise RuntimeError("INTERNAL_GATEWAY_SECRET no está configurado")
+    for nombre in ("INTERNAL_GATEWAY_SECRET", "ORDERS_INVENTORY_SECRET"):
+        if not os.getenv(nombre):
+            raise RuntimeError(f"{nombre} no está configurado")
     # El inventario administra su propia colección de productos.
     uri = os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017/el_asador_inventory")
     client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=5000)
@@ -43,6 +44,22 @@ class Producto(BaseModel):
 
 class ProductoSalida(Producto):
     id: str
+    stock: int = Field(default=0, ge=0)
+
+
+class ProductoNuevo(Producto):
+    stock: int = Field(default=0, strict=True, ge=0, le=1_000_000)
+
+
+class AjusteStock(BaseModel):
+    stock: int = Field(strict=True, ge=0, le=1_000_000)
+
+
+class CantidadReserva(BaseModel):
+    cantidad: int = Field(strict=True, gt=0, le=5000)
+
+
+PRODUCTO_HABILITADO = {"disponible": {"$ne": False}}
 
 
 def producto_salida(documento: dict) -> ProductoSalida:
@@ -58,8 +75,14 @@ def validar_id(producto_id: str) -> ObjectId:
 # Solo aceptamos solicitudes que incluyan el secreto del gateway.
 def verificar_gateway(x_gateway_secret: str = Header(default="")):
     secreto = os.getenv("INTERNAL_GATEWAY_SECRET", "")
-    if not secrets.compare_digest(x_gateway_secret, secreto):
+    if not secreto or not secrets.compare_digest(x_gateway_secret.encode(), secreto.encode()):
         raise HTTPException(status_code=403, detail="Solicitud no autorizada desde gateway")
+
+
+def verificar_orders(x_service_secret: str = Header(default="")):
+    secreto = os.getenv("ORDERS_INVENTORY_SECRET", "")
+    if not secreto or not secrets.compare_digest(x_service_secret.encode(), secreto.encode()):
+        raise HTTPException(status_code=403, detail="Servicio no autorizado para gestionar reservas")
 
 
 # El backend también comprueba el rol antes de modificar productos.
@@ -78,9 +101,9 @@ def health():
 async def listar_productos(disponible: bool | None = None):
     filtro = {}
     if disponible is True:
-        filtro = {"$or": [{"disponible": True}, {"disponible": {"$exists": False}}]}
+        filtro = {**PRODUCTO_HABILITADO, "stock": {"$gt": 0}}
     elif disponible is False:
-        filtro = {"disponible": False}
+        filtro = {"$nor": [{**PRODUCTO_HABILITADO, "stock": {"$gt": 0}}]}
     cursor = app.state.productos.find(filtro).sort("numero", 1)
     return [producto_salida(documento) async for documento in cursor]
 
@@ -105,7 +128,7 @@ async def obtener_producto(producto_id: str):
 
 
 @app.post("/productos", response_model=ProductoSalida, status_code=201, tags=["productos"], dependencies=[Depends(verificar_gateway), Depends(exigir_admin)])
-async def crear_producto(producto: Producto):
+async def crear_producto(producto: ProductoNuevo):
     datos = producto.model_dump()
     try:
         resultado = await app.state.productos.insert_one(datos)
@@ -130,9 +153,83 @@ async def actualizar_producto(producto_id: str, producto: Producto):
     return producto_salida(documento)
 
 
+@app.patch("/productos/{producto_id}/stock", response_model=ProductoSalida,
+           dependencies=[Depends(verificar_gateway), Depends(exigir_admin)])
+async def ajustar_stock(producto_id: str, datos: AjusteStock):
+    documento = await app.state.productos.find_one_and_update(
+        {"_id": validar_id(producto_id)}, {"$set": {"stock": datos.stock}}, return_document=True
+    )
+    if documento is None:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+    return producto_salida(documento)
+
+
 @app.delete("/productos/{producto_id}", status_code=204, tags=["productos"], dependencies=[Depends(verificar_gateway), Depends(exigir_admin)])
 async def eliminar_producto(producto_id: str):
-    resultado = await app.state.productos.delete_one({"_id": validar_id(producto_id)})
+    identificador = validar_id(producto_id)
+    resultado = await app.state.productos.delete_one({"_id": identificador, "reservas_activas": {"$not": {"$gt": 0}}})
     if resultado.deleted_count == 0:
+        if await app.state.productos.find_one({"_id": identificador}):
+            raise HTTPException(status_code=409, detail="El producto tiene reservas activas")
         raise HTTPException(status_code=404, detail="Producto no encontrado")
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@app.put("/internal/productos/{producto_id}/reservas/{reserva_id}", dependencies=[Depends(verificar_orders)])
+async def reservar_stock(producto_id: str, reserva_id: str, datos: CantidadReserva):
+    identificador = validar_id(producto_id)
+    reserva_id = str(validar_id(reserva_id))
+    campo = f"reservas.{reserva_id}"
+    producto = await app.state.productos.find_one({"_id": identificador}, {"nombre": 1, "precio": 1})
+    if producto is None:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+    reserva = {"estado": "ACTIVA", "cantidad": datos.cantidad,
+               "nombre": producto["nombre"], "precio": producto["precio"]}
+    resultado = await app.state.productos.find_one_and_update(
+        {"_id": identificador, **PRODUCTO_HABILITADO, "stock": {"$gte": datos.cantidad},
+         campo: {"$exists": False}},
+        {"$inc": {"stock": -datos.cantidad, "reservas_activas": 1}, "$set": {campo: reserva}},
+        projection={campo: 1}, return_document=True,
+    )
+    if resultado is None:
+        resultado = await app.state.productos.find_one({"_id": identificador}, {campo: 1})
+    reserva = (resultado or {}).get("reservas", {}).get(reserva_id)
+    if not reserva:
+        raise HTTPException(status_code=409, detail="Producto deshabilitado o stock insuficiente")
+    if reserva["estado"] == "LIBERADA" or reserva["cantidad"] != datos.cantidad:
+        raise HTTPException(status_code=409, detail="La reserva no admite esta operación")
+    return reserva
+
+
+@app.put("/internal/productos/{producto_id}/reservas/{reserva_id}/{accion}", status_code=204,
+         dependencies=[Depends(verificar_orders)])
+async def cerrar_reserva(producto_id: str, reserva_id: str, accion: str):
+    identificador = validar_id(producto_id)
+    reserva_id = str(validar_id(reserva_id))
+    campo = f"reservas.{reserva_id}"
+    if accion not in ("liberar", "consumir"):
+        raise HTTPException(status_code=404, detail="Operación de reserva no encontrada")
+    if accion == "liberar":
+        # El registro impide que una petición de reserva retrasada descuente stock después.
+        await app.state.productos.update_one(
+            {"_id": identificador, campo: {"$exists": False}},
+            {"$set": {campo: {"estado": "LIBERADA"}}},
+        )
+    producto = await app.state.productos.find_one({"_id": identificador}, {campo: 1})
+    reserva = (producto or {}).get("reservas", {}).get(reserva_id)
+    destino = "LIBERADA" if accion == "liberar" else "CONSUMIDA"
+    if reserva and reserva["estado"] == "ACTIVA":
+        incrementos = {"reservas_activas": -1}
+        if accion == "liberar":
+            incrementos["stock"] = reserva["cantidad"]
+        resultado = await app.state.productos.update_one(
+            {"_id": identificador, f"{campo}.estado": "ACTIVA"},
+            {"$inc": incrementos, "$set": {f"{campo}.estado": destino}},
+        )
+        if resultado.matched_count:
+            return Response(status_code=204)
+        producto = await app.state.productos.find_one({"_id": identificador}, {campo: 1})
+        reserva = (producto or {}).get("reservas", {}).get(reserva_id)
+    if (reserva and reserva["estado"] != destino) or (producto and not reserva and accion == "consumir"):
+        raise HTTPException(status_code=409, detail="La reserva no admite esta operación")
+    return Response(status_code=204)

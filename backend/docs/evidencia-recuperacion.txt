@@ -1,0 +1,16 @@
+El Asador | Recuperación XP9 | 2026-12-07
+Fallos controlados: python tests/test_recuperacion.py
+Código auditado: 7ef0b02. Bases MongoDB temporales.
+
+Reserva interrumpida para pedido 6b1741274c30df4ee1e4b3a7: ReadTimeout
+Acción liberar pendiente para pedido 6b1741274c30df4ee1e4b3a7: HTTPStatusError
+Se pierde la segunda respuesta y falla la devolución: HTTP 503, stock 8/8, COMPENSANDO
+Reinicio de Orders: stock 10/10 recuperado sin otra solicitud del cliente
+Creación interrumpida y vencida: la reserva huérfana se devuelve
+Confirmación de pedido pendiente: 6b17412a4c30df4ee1e4b3aa
+Falla la escritura de confirmación: HTTP 503, stock restituido a 10/10
+Confirmación de pedido pendiente: 6b17412a4c30df4ee1e4b3ab
+MongoDB confirma aunque se pierde su respuesta: HTTP 201, se conserva la reserva
+Pago histórico con ID en ambas grafías: HTTP 201 y 201, un solo pago
+Duracion: 4.4 s
+Exit code: 0

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración · El Asador</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md bg-white border-bottom py-2 px-3 px-md-4 mb-4">
+        <div class="container-fluid">
+            <a href="index.html" class="btn btn-outline-secondary fw-semibold">
+                Inicio
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion" aria-controls="menuNavegacion" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end mt-2 mt-md-0" id="menuNavegacion">
+                <div class="navbar-nav align-items-md-center gap-2 gap-md-3">
+                    <a href="productos.html" class="nav-link text-secondary fw-semibold">Productos</a>
+                    <a href="carrito.html" class="nav-link text-secondary fw-semibold">Carrito</a>
+                    <a href="mis_pedidos.html" class="nav-link text-secondary fw-semibold">Mis pedidos</a>
+                    <a href="administracion.html" class="nav-link active text-dark fw-bold">Administración</a>
+                    <a href="autenticacion.html" class="btn btn-outline-secondary px-3 py-1">Ingresar</a>
+                    <a href="crear_usuario.html" class="btn btn-dark px-3 py-1 text-white">Registro</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container my-4">
+        <h1>Administración</h1>
+        <p id="estadoAdmin" role="status">Comprobando permisos…</p>
+        <section id="modulosAdmin" hidden>
+            <h2>Productos e inventario</h2>
+            <ul id="listaAdminProductos" class="list-group mb-4"></ul>
+            <form id="formProducto" class="row g-3 mb-5">
+                <div class="col-12 col-md-6"><label class="form-label" for="numero">Número de menú</label><input class="form-control" id="numero" name="numero" type="number" min="1" required></div>
+                <div class="col-12 col-md-6"><label class="form-label" for="nombre">Nombre</label><input class="form-control" id="nombre" name="nombre" required></div>
+                <div class="col-12"><label class="form-label" for="descripcion">Descripción</label><input class="form-control" id="descripcion" name="descripcion" required></div>
+                <div class="col-12 col-md-4"><label class="form-label" for="precio">Precio</label><input class="form-control" id="precio" name="precio" type="number" min="0" required></div>
+                <div class="col-12 col-md-4"><label class="form-label" for="imagen">Ruta de imagen</label><input class="form-control" id="imagen" name="imagen" required></div>
+                <div class="col-12 col-md-4"><label class="form-label" for="stock">Stock inicial</label><input class="form-control" id="stock" name="stock" type="number" min="0" max="1000000" value="0" required></div>
+                <div class="col-12"><label><input name="disponible" type="checkbox" checked> Disponible en el catálogo</label></div>
+                <div class="col-12"><button class="btn btn-dark" type="submit">Guardar producto</button> <button id="nuevoProducto" class="btn btn-outline-dark" type="button">Limpiar formulario</button></div>
+            </form>
+            <h2>Despacho de pedidos</h2>
+            <form id="formDespacho">
+                <label class="form-label" for="idDespacho">ID del pedido</label>
+                <input class="form-control mb-3" id="idDespacho" pattern="[0-9a-fA-F]{24}" required>
+                <label class="form-label" for="estadoDespacho">Siguiente estado</label>
+                <select class="form-select mb-3" id="estadoDespacho">
+                    <option value="EN_PREPARACION">En preparación</option>
+                    <option value="EN_CAMINO">En camino</option>
+                    <option value="ENTREGADO">Entregado</option>
+                </select>
+                <button class="btn btn-dark" type="submit">Actualizar despacho</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="api.js" defer></script>
+    <script src="administracion.js" defer></script>
+</body>
+</html>

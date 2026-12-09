@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mis pedidos - El Asador</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <nav class="navbar bg-white border-bottom py-3 px-4">
+        <div class="container d-flex gap-3">
+            <a href="index.html" class="btn btn-outline-secondary">Inicio</a>
+            <a href="productos.html" class="nav-link">Productos</a>
+            <button id="cerrarSesion" class="btn btn-outline-secondary ms-auto" type="button">Cerrar sesión</button>
+        </div>
+    </nav>
+    <main class="container my-5">
+        <h1 class="fw-bold mb-4">Mis pedidos</h1>
+        <p id="estado" role="status">Cargando pedidos...</p>
+        <a href="autenticacion.html" id="enlaceIngreso" hidden>Iniciar sesión</a>
+        <a href="perfil.html" class="btn btn-link px-0">Mi perfil</a>
+        <button id="reintentarPedidos" type="button" class="btn btn-outline-secondary" hidden>Reintentar</button>
+        <div id="pedidos" class="row g-3"></div>
+    </main>
+    <script src="api.js" defer></script>
+    <script src="mis_pedidos.js" defer></script>
+</body>
+</html>

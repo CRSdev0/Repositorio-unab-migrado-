@@ -1,0 +1,8 @@
+gateway: [32mINFO[0m:     [7a483db3f38b42d8a1e005dcc36d0350] Solicitud GET /api/pedidos
+gateway: [32mINFO[0m:     [7a483db3f38b42d8a1e005dcc36d0350] Secretos obtenidos de Vault; validando sesión en Auth Service
+gateway: [32mINFO[0m:     [7a483db3f38b42d8a1e005dcc36d0350] Enrutando solicitud a orders
+gateway: [32mINFO[0m:     [7a483db3f38b42d8a1e005dcc36d0350] Respuesta de orders: HTTP 200
+auth: [32mINFO[0m:     [7a483db3f38b42d8a1e005dcc36d0350] Validación de sesión aceptada
+orders: [32mINFO[0m:     [7a483db3f38b42d8a1e005dcc36d0350] Secreto interno aceptado
+orders: [32mINFO[0m:     [7a483db3f38b42d8a1e005dcc36d0350] Consultando pedidos en MongoDB
+orders: [32mINFO[0m:     [7a483db3f38b42d8a1e005dcc36d0350] Consulta MongoDB completada: 1 pedido(s)

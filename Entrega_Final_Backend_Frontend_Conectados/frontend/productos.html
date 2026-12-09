@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Productos - El Asador</title>
+
+    <!-- Bootstrap CSS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos.css">
+
+</head>
+
+<body>
+
+
+
+    <!-- Navbar -->
+
+    <nav class="navbar navbar-expand-md bg-white border-bottom py-2 px-3 px-md-4 mb-4">
+
+        <div class="container-fluid">
+
+            <a href="index.html" class="btn btn-outline-secondary fw-semibold">
+
+                Inicio
+
+            </a>
+
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion" aria-controls="menuNavegacion" aria-expanded="false" aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+
+
+            <div class="collapse navbar-collapse justify-content-end mt-2 mt-md-0" id="menuNavegacion">
+
+                <div class="navbar-nav align-items-md-center gap-2 gap-md-3">
+
+                    <a href="productos.html" class="nav-link active text-dark fw-bold">Productos</a>
+
+                    <a href="carrito.html" class="nav-link text-secondary fw-semibold">
+
+                        Carrito <span id="badgeCarrito" class="badge bg-secondary ms-1">0</span>
+
+                    </a>
+
+                    <a href="mis_pedidos.html" class="nav-link text-secondary fw-semibold">Mis pedidos</a>
+                    <a href="administracion.html" class="nav-link text-secondary fw-semibold">Administración</a>
+
+                    <a href="autenticacion.html" class="btn btn-outline-secondary px-3 py-1">Ingresar</a>
+
+                    <a href="crear_usuario.html" class="btn btn-dark px-3 py-1 text-white">Registro</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- Contenido principal -->
+
+    <main class="container my-4">
+        <h1 class="mb-3">Catálogo</h1>
+        <p id="estadoCatalogo" role="status">Cargando catálogo…</p>
+        <button id="reintentarCatalogo" class="btn btn-outline-secondary mb-3" type="button" hidden>Reintentar</button>
+        <div id="catalogo" class="row gy-4"></div>
+    </main>
+
+
+
+    <!-- Toast de confirmación -->
+
+    <div class="toast-container-custom">
+
+        <div id="toastAgregado" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+
+            <div class="d-flex">
+
+                <div class="toast-body" id="toastMensaje">
+
+                    ¡Producto agregado al carrito!
+
+                </div>
+
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Script de productos -->
+
+
+
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="api.js" defer></script>
+    <script src="catalogo.js" defer></script>
+</body>
+
+</html>

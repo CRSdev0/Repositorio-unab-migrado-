@@ -1,0 +1,16 @@
+{
+  "version_aplicacion": "20b9a8e",
+  "compose": {
+    "configuracion_analizada": true,
+    "ejecucion_contenedores": false
+  },
+  "vault": {
+    "entorno": "Vault nativo desechable",
+    "reinicializaciones": 2,
+    "respuestas_http": {
+      "gateway": 200,
+      "orders-inventory": 403,
+      "payments-orders": 403
+    }
+  }
+}

@@ -1,0 +1,2 @@
+gateway: [32mINFO[0m:     [01d81b4f66f2499697e162c1f6852f7c] Solicitud GET /api/pedidos
+gateway: [32mINFO[0m:     [01d81b4f66f2499697e162c1f6852f7c] Acceso rechazado: falta sesión

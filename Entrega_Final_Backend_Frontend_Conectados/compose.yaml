@@ -1,0 +1,161 @@
+name: el-asador-e3
+
+x-python: &python
+  build: { context: ./backend, dockerfile: Dockerfile }
+  networks: [privada]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+    interval: 3s
+    timeout: 3s
+    retries: 25
+
+services:
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [web]
+    depends_on:
+      gateway: {condition: service_healthy}
+
+  gateway:
+    <<: *python
+    networks: [web, privada]
+    volumes:
+      - vault-gateway-token:/run/gateway-secret:ro
+    environment:
+      AUTH_SERVICE_URL: http://auth:8000
+      CLIENTS_URL: http://clients:8000
+      INVENTORY_URL: http://inventory:8000
+      ORDERS_URL: http://orders:8000
+      PAYMENTS_URL: http://payments:8000
+      GRAPHQL_URL: http://graphql:8090
+      VAULT_ADDR: http://vault:8200
+    command: ["sh", "gateway/iniciar.sh"]
+    depends_on:
+      vault-init: {condition: service_completed_successfully}
+      auth: {condition: service_healthy}
+      clients: {condition: service_healthy}
+      inventory: {condition: service_healthy}
+      orders: {condition: service_healthy}
+      payments: {condition: service_healthy}
+      graphql: {condition: service_healthy}
+
+  auth:
+    <<: *python
+    env_file: .local/auth.env
+    environment:
+      AUTH_MONGODB_URI: mongodb://mongodb:27017/el_asador_identity
+    command: ["uvicorn", "auth_service:app", "--app-dir", "services", "--host", "0.0.0.0"]
+    depends_on:
+      mongodb: {condition: service_healthy}
+
+  clients:
+    <<: *python
+    env_file: .local/clients.env
+    environment:
+      CLIENTS_MONGODB_URI: mongodb://mongodb:27017/el_asador_clients
+    command: ["uvicorn", "main:app", "--app-dir", "services/clients", "--host", "0.0.0.0"]
+    depends_on:
+      mongodb: {condition: service_healthy}
+
+  inventory:
+    <<: *python
+    env_file: .local/inventory.env
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/el_asador_inventory
+    command: ["uvicorn", "main:app", "--app-dir", "services/inventory", "--host", "0.0.0.0"]
+    depends_on:
+      mongodb: {condition: service_healthy}
+
+  orders:
+    <<: *python
+    env_file: .local/orders.env
+    environment:
+      ORDERS_MONGODB_URI: mongodb://mongodb:27017/el_asador_orders
+      INVENTORY_URL: http://inventory:8000
+    command: ["uvicorn", "main:app", "--app-dir", "services/orders", "--host", "0.0.0.0"]
+    depends_on:
+      mongodb: {condition: service_healthy}
+
+  payments:
+    <<: *python
+    env_file: .local/payments.env
+    environment:
+      PAYMENTS_MONGODB_URI: mongodb://mongodb:27017/el_asador_payments
+      ORDERS_URL: http://orders:8000
+    command: ["uvicorn", "main:app", "--app-dir", "services/payments", "--host", "0.0.0.0"]
+    depends_on:
+      mongodb: {condition: service_healthy}
+
+  graphql:
+    build: ./backend/graphql
+    networks: [privada]
+    env_file: .local/graphql.env
+    environment:
+      HOST: 0.0.0.0
+      ORDERS_URL: http://orders:8000
+      INVENTORY_URL: http://inventory:8000
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8090/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+
+  datos:
+    profiles: [herramientas]
+    build: ./backend/graphql
+    networks: [privada]
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/el_asador_inventory
+    command: ["sh", "-c", "node migrar-stock.js && node cargar-menu.js"]
+    restart: "no"
+    depends_on:
+      mongodb: {condition: service_healthy}
+
+  mongodb:
+    image: mongo:8.0@sha256:c64925bc6136f6046740ea268a9d0e6a989121bbc4bb788c944520005c368fb6
+    networks: [privada]
+    volumes: [mongo-datos:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping:1}).ok ? 0 : 1)"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+
+  vault:
+    image: hashicorp/vault:1.21@sha256:4e33b126a59c0c333b76fb4e894722462659a6bec7c48c9ee8cea56fccfd2569
+    networks: [privada]
+    env_file: .local/vault.env
+    cap_add: [IPC_LOCK]
+    command: ["server", "-dev", "-dev-no-store-token", "-dev-listen-address=0.0.0.0:8200"]
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+    healthcheck:
+      test: ["CMD", "vault", "status"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+
+  vault-init:
+    image: hashicorp/vault:1.21@sha256:4e33b126a59c0c333b76fb4e894722462659a6bec7c48c9ee8cea56fccfd2569
+    networks: [privada]
+    env_file: .local/vault-init.env
+    environment:
+      VAULT_ADDR: http://vault:8200
+    volumes:
+      - ./.infra/vault-init.sh:/demo/vault-init.sh:ro
+      - ./backend/gateway/vault-policy.hcl:/demo/vault-policy.hcl:ro
+      - vault-gateway-token:/run/gateway-secret
+    entrypoint: ["sh", "/demo/vault-init.sh"]
+    restart: "no"
+    depends_on:
+      vault: {condition: service_healthy}
+
+volumes:
+  mongo-datos:
+  vault-gateway-token:
+
+networks:
+  web:
+  privada:
+    internal: true

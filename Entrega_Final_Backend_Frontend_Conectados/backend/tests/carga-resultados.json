@@ -1,0 +1,1573 @@
+{
+  "proyecto": "El Asador · recuperación XP9",
+  "codigo_backend_auditado": "7ef0b02",
+  "inicio_utc": "2026-12-07T23:40:56.754908+00:00",
+  "entorno": {
+    "sistema": "Windows",
+    "python": "3.13.5",
+    "alcance": "Gateway HTTP en localhost, una sesión de prueba, catálogo sembrado y MongoDB temporal"
+  },
+  "metodo": {
+    "tipo": "ráfagas cortas y secuenciales por escenario, sin tiempos de espera entre ráfagas",
+    "concurrencias": [
+      5,
+      10,
+      20
+    ],
+    "rondas_por_escenario": 4,
+    "calentamiento_por_ruta": 2,
+    "limite_gateway_pet_min": 1000,
+    "percentil_95": "rango más próximo (techo de 0.95 por número de muestras)",
+    "throughput": "peticiones terminadas divididas por la duración del escenario",
+    "objetivo_p95_ms": {
+      "catalogo": 1500,
+      "graphql": 3000
+    },
+    "objetivo_tasa_error_pct": 0,
+    "nota": "Hipótesis académica local. No estima demanda real, carga sostenida ni capacidad de producción."
+  },
+  "total_peticiones_medidas": 280,
+  "cumple_objetivos": false,
+  "escenarios": [
+    {
+      "operacion": "catalogo",
+      "metodo": "GET",
+      "ruta": "/api/productos",
+      "concurrencia": 5,
+      "peticiones": 20,
+      "duracion_s": 6.859,
+      "throughput_pet_s": 2.916,
+      "latencia_ms": {
+        "min": 1643.65,
+        "mediana": 1696.283,
+        "p95": 1804.569,
+        "max": 1804.598
+      },
+      "codigos_http": {
+        "200": 20
+      },
+      "errores": {},
+      "tasa_error_pct": 0.0,
+      "cumple_objetivo": false,
+      "muestras": [
+        {
+          "latencia_ms": 1801.688,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1803.922,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1804.329,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1804.598,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1804.569,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1653.607,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1656.012,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1657.602,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1658.438,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1657.567,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1734.128,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1737.74,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1740.567,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1739.671,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1737.946,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1643.65,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1645.247,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1647.93,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1646.202,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 1647.069,
+          "http": 200,
+          "error": null
+        }
+      ]
+    },
+    {
+      "operacion": "catalogo",
+      "metodo": "GET",
+      "ruta": "/api/productos",
+      "concurrencia": 10,
+      "peticiones": 40,
+      "duracion_s": 13.696,
+      "throughput_pet_s": 2.92,
+      "latencia_ms": {
+        "min": 3311.723,
+        "mediana": 3394.258,
+        "p95": 3558.645,
+        "max": 3563.989
+      },
+      "codigos_http": {
+        "200": 40
+      },
+      "errores": {},
+      "tasa_error_pct": 0.0,
+      "cumple_objetivo": false,
+      "muestras": [
+        {
+          "latencia_ms": 3390.98,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3400.338,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3403.355,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3399.887,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3395.518,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3400.59,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3401.382,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3397.626,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3398.231,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3396.264,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3544.764,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3547.968,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3563.989,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3558.645,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3556.409,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3556.583,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3560.831,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3553.443,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3557.487,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3558.594,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3381.586,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3390.023,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3395.744,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3391.162,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3388.456,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3392.998,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3390.719,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3386.19,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3391.658,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3390.513,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3311.723,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3319.031,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3324.29,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3320.165,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3314.979,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3315.438,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3321.792,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3318.598,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3319.169,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 3318.865,
+          "http": 200,
+          "error": null
+        }
+      ]
+    },
+    {
+      "operacion": "catalogo",
+      "metodo": "GET",
+      "ruta": "/api/productos",
+      "concurrencia": 20,
+      "peticiones": 80,
+      "duracion_s": 28.205,
+      "throughput_pet_s": 2.836,
+      "latencia_ms": {
+        "min": 6463.61,
+        "mediana": 6783.237499999999,
+        "p95": 8077.894,
+        "max": 8082.059
+      },
+      "codigos_http": {
+        "200": 80
+      },
+      "errores": {},
+      "tasa_error_pct": 0.0,
+      "cumple_objetivo": false,
+      "muestras": [
+        {
+          "latencia_ms": 6505.928,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6516.745,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6517.534,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6517.582,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6510.577,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6517.842,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6512.283,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6512.089,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6521.03,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6521.253,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6512.46,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6517.526,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6509.962,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6519.5,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6512.577,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6515.593,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6513.365,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6507.083,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6510.498,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6510.717,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6463.61,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6467.352,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6493.686,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6491.997,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6471.421,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6494.438,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6486.868,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6490.562,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6492.758,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6491.039,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6481.345,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6490.038,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6475.226,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6481.716,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6479.551,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6483.23,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6486.905,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6481.166,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6482.469,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 6482.952,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7045.222,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7059.376,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7076.886,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7076.533,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7052.599,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7078.117,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7076.113,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7069.699,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7079.942,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7081.8,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7074.335,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7080.124,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7073.939,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7077.111,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7075.483,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7070.51,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7076.453,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7075.416,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7065.954,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 7075.579,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8040.501,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8049.852,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8082.059,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8058.143,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8041.741,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8081.896,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8072.274,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8064.928,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8077.567,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8077.894,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8079.364,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8074.611,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8065.514,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8073.627,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8078.729,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8069.949,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8076.743,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8073.931,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8076.471,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 8071.305,
+          "http": 200,
+          "error": null
+        }
+      ]
+    },
+    {
+      "operacion": "graphql",
+      "metodo": "POST",
+      "ruta": "/api/graphql",
+      "concurrencia": 5,
+      "peticiones": 20,
+      "duracion_s": 10.549,
+      "throughput_pet_s": 1.896,
+      "latencia_ms": {
+        "min": 2498.848,
+        "mediana": 2605.839,
+        "p95": 2821.229,
+        "max": 2822.704
+      },
+      "codigos_http": {
+        "200": 20
+      },
+      "errores": {},
+      "tasa_error_pct": 0.0,
+      "cumple_objetivo": true,
+      "muestras": [
+        {
+          "latencia_ms": 2818.37,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2818.45,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2822.704,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2821.229,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2818.715,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2573.078,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2582.401,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2577.63,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2581.254,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2579.136,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2498.848,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2506.288,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2505.053,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2503.536,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2499.41,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2629.277,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2630.232,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2631.321,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2631.365,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 2629.794,
+          "http": 200,
+          "error": null
+        }
+      ]
+    },
+    {
+      "operacion": "graphql",
+      "metodo": "POST",
+      "ruta": "/api/graphql",
+      "concurrencia": 10,
+      "peticiones": 40,
+      "duracion_s": 20.772,
+      "throughput_pet_s": 1.926,
+      "latencia_ms": {
+        "min": 5066.328,
+        "mediana": 5153.6415,
+        "p95": 5326.87,
+        "max": 5328.737
+      },
+      "codigos_http": {
+        "200": 40
+      },
+      "errores": {},
+      "tasa_error_pct": 0.0,
+      "cumple_objetivo": false,
+      "muestras": [
+        {
+          "latencia_ms": 5311.54,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5324.133,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5328.737,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5316.877,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5324.601,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5325.509,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5328.155,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5319.174,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5325.687,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5326.87,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5066.328,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5077.438,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5089.915,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5080.595,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5085.587,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5090.431,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5090.237,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5079.843,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5086.851,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5089.157,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5128.143,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5139.532,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5154.368,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5146.136,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5142.935,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5150.937,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5152.915,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5151.51,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5147.382,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5151.383,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5146.935,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5164.664,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5181.877,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5177.079,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5179.549,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5168.432,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5179.52,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5177.27,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5174.679,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 5178.021,
+          "http": 200,
+          "error": null
+        }
+      ]
+    },
+    {
+      "operacion": "graphql",
+      "metodo": "POST",
+      "ruta": "/api/graphql",
+      "concurrencia": 20,
+      "peticiones": 80,
+      "duracion_s": 40.471,
+      "throughput_pet_s": 1.977,
+      "latencia_ms": {
+        "min": 10021.728,
+        "mediana": 10048.1005,
+        "p95": 10079.484,
+        "max": 10168.216
+      },
+      "codigos_http": {
+        "200": 2
+      },
+      "errores": {
+        "ReadTimeout": 78
+      },
+      "tasa_error_pct": 97.5,
+      "cumple_objetivo": false,
+      "muestras": [
+        {
+          "latencia_ms": 10021.728,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10037.039,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10065.451,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10036.229,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10034.428,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10079.673,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.353,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10032.33,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10079.959,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10079.484,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10058.904,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10076.725,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10042.198,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10076.625,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10072.656,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10073.783,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10072.349,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10038.905,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10069.878,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10069.429,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10153.421,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 10059.453,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10058.695,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10057.944,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10057.252,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10056.556,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10055.83,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10055.126,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10054.351,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10053.566,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10052.865,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10052.139,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10051.383,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10050.654,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10049.925,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10049.205,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10048.481,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.74,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.006,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10045.599,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10168.216,
+          "http": 200,
+          "error": null
+        },
+        {
+          "latencia_ms": 10037.037,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10036.645,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10036.501,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10051.653,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10051.202,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10050.777,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10050.33,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10049.865,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10049.407,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10048.937,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10048.4,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10048.013,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10049.184,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.986,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.533,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.064,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.334,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10046.946,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10046.488,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10032.782,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10032.51,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10048.188,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.733,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10047.279,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10046.842,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10045.633,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10045.069,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10044.654,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10044.843,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10044.591,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10046.176,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10045.809,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10045.399,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10044.939,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10044.448,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10045.388,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10044.939,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10044.484,
+          "http": null,
+          "error": "ReadTimeout"
+        },
+        {
+          "latencia_ms": 10044.048,
+          "http": null,
+          "error": "ReadTimeout"
+        }
+      ]
+    }
+  ]
+}

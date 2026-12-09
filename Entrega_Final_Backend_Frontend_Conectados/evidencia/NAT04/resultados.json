@@ -1,0 +1,203 @@
+{
+  "corrida": "NAT04",
+  "version": "20b9a8e",
+  "modo": "nativo",
+  "ejecutor": "Sesión local de validación",
+  "inicio_utc": "2026-12-09T02:31:46.121Z",
+  "termino_utc": "2026-12-09T02:32:16.984Z",
+  "navegador": "Edge 158.0.4370.61",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "emulacion_movil": true,
+  "resultados": [
+    {
+      "prueba": "P01",
+      "esperado": "La página muestra el catálogo persistido en Inventory.",
+      "estado": "aprobada",
+      "observado": "Bife de Chorizo visible, stock 20"
+    },
+    {
+      "prueba": "P02",
+      "esperado": "Ante una caída de Inventory, la página informa el fallo y vuelve a cargar tras recuperar el servicio.",
+      "estado": "bloqueada",
+      "observado": "Prerrequisito de la prueba no disponible en esta corrida."
+    },
+    {
+      "prueba": "P03",
+      "esperado": "El registro y el inicio crean acceso a un perfil real en Clients.",
+      "estado": "aprobada",
+      "observado": "El dato del perfil sigue visible tras recargar."
+    },
+    {
+      "prueba": "P04",
+      "esperado": "Crear pedido desde el carrito reserva stock y repetir la misma operación no lo duplica.",
+      "estado": "aprobada",
+      "observado": "HTTP 201. El mismo ID vuelve con la misma clave y el stock baja una vez."
+    },
+    {
+      "prueba": "P05",
+      "esperado": "Una cantidad superior al stock devuelve 409 y conserva las unidades.",
+      "estado": "aprobada",
+      "observado": "Stock insuficiente HTTP 409; stock preservado."
+    },
+    {
+      "prueba": "P06",
+      "esperado": "El pago simulado confirma el pedido, preserva el total y puede corroborarse tras recargar.",
+      "estado": "aprobada",
+      "observado": "Pago simulado aprobado y pedido PAGADO tras recargar."
+    },
+    {
+      "prueba": "P07",
+      "esperado": "La solicitud de Mis pedidos se vincula con el pedido mostrado mediante X-Request-ID.",
+      "estado": "aprobada",
+      "observado": "HTTP 200, identificador correlacionable y pedido visible."
+    },
+    {
+      "prueba": "P08",
+      "esperado": "GraphQL combina el pedido propio e Inventory y rechaza consultas fuera de límite.",
+      "estado": "aprobada",
+      "observado": "Agregación visible. El límite configurado rechaza 101 campos."
+    },
+    {
+      "prueba": "P09",
+      "esperado": "El cliente ajeno no ve el pedido y recibe 403 en administración.",
+      "estado": "aprobada",
+      "observado": "Pedido ajeno 404, GraphQL null y la interfaz de administración responde 403."
+    },
+    {
+      "prueba": "P10",
+      "esperado": "La sesión vencida devuelve 401 y la pantalla no presenta datos.",
+      "estado": "aprobada",
+      "observado": "Sesión vencida, HTTP 401 y pantalla sin pedidos."
+    },
+    {
+      "prueba": "P11",
+      "esperado": "La visita sin sesión devuelve 401 y no muestra pedidos.",
+      "estado": "aprobada",
+      "observado": "HTTP 401; se muestra el enlace para iniciar sesión."
+    },
+    {
+      "prueba": "P12",
+      "esperado": "El detalle GraphQL de un pedido no se presenta como completo ante la caída de Inventory.",
+      "estado": "bloqueada",
+      "observado": "Prerrequisito de la prueba no disponible en esta corrida."
+    },
+    {
+      "prueba": "P13",
+      "esperado": "Cancelar un pedido pendiente devuelve el stock reservado una sola vez.",
+      "estado": "aprobada",
+      "observado": "Pedido CANCELADO. El stock se restituye y permanece igual tras repetir el pedido de cancelación."
+    }
+  ],
+  "solicitudes": [
+    {
+      "prueba": "P01",
+      "metodo": "GET",
+      "ruta": "/api/productos",
+      "estado": 200,
+      "idSolicitud": "27c1f9eeb24e4fab9e1d5cf090b5c71d",
+      "valores": {
+        "producto": "Bife de Chorizo",
+        "stock": 20
+      }
+    },
+    {
+      "prueba": "P03",
+      "metodo": "GET",
+      "ruta": "/api/clientes/me",
+      "estado": 200,
+      "idSolicitud": "796c68c8a8854bf78d6856904965cfb0",
+      "valores": {
+        "nombre": "Cliente de ensayo",
+        "telefono": "5550101"
+      }
+    },
+    {
+      "prueba": "P04",
+      "metodo": "POST",
+      "ruta": "/api/pedidos",
+      "estado": 201,
+      "idSolicitud": "3df50dcb207b48c8b62ca6dc28807498",
+      "valores": {
+        "pedido": "6b18bd9a0e699d6b8543c3e4",
+        "total": 14990,
+        "stock": 19
+      }
+    },
+    {
+      "prueba": "P05",
+      "metodo": "POST",
+      "ruta": "/api/pedidos",
+      "estado": 409,
+      "idSolicitud": "b83c7c51bfb14284b049cbf61bc8d5bc",
+      "valores": {
+        "stock": 19
+      }
+    },
+    {
+      "prueba": "P06",
+      "metodo": "POST",
+      "ruta": "/api/pagos",
+      "estado": 201,
+      "idSolicitud": "8de3089c8ea54266a80de8c174b9b6d8",
+      "valores": {
+        "pago": "6b18bd9fda05d99dbd8eadd9",
+        "modo": "PRUEBA",
+        "estado": "APROBADO"
+      }
+    },
+    {
+      "prueba": "P07",
+      "metodo": "GET",
+      "ruta": "/api/pedidos",
+      "estado": 200,
+      "idSolicitud": "7a483db3f38b42d8a1e005dcc36d0350",
+      "valores": {
+        "pedido": "6b18bd9a0e699d6b8543c3e4",
+        "total": 14990,
+        "estado": "PAGADO"
+      }
+    },
+    {
+      "prueba": "P08",
+      "metodo": "POST",
+      "ruta": "/api/graphql",
+      "estado": 200,
+      "idSolicitud": "7c54730b2eda43e79463fba093556bf9",
+      "valores": {
+        "pedido": "6b18bd9a0e699d6b8543c3e4",
+        "producto": "Bife de Chorizo",
+        "limiteRechazado": true
+      }
+    },
+    {
+      "prueba": "P10",
+      "metodo": "GET",
+      "ruta": "/api/pedidos",
+      "estado": 401,
+      "idSolicitud": "323700e05f5c44359888624f4054a70c",
+      "valores": {}
+    },
+    {
+      "prueba": "P11",
+      "metodo": "GET",
+      "ruta": "/api/pedidos",
+      "estado": 401,
+      "idSolicitud": "edfdacd108014a3a986ef90815f0cc28",
+      "valores": {}
+    }
+  ],
+  "persistencia": [
+    {
+      "prueba": "P04",
+      "fuente": "MongoDB nativo, base temporal de la corrida",
+      "registro": {
+        "id": "6b18bd9a0e699d6b8543c3e4",
+        "total": 14990,
+        "estado": "PAGADO"
+      }
+    }
+  ]
+}

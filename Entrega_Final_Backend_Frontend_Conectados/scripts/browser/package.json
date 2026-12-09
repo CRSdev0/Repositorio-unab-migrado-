@@ -1,0 +1,6 @@
+{
+  "name": "el-asador-e3-pruebas",
+  "private": true,
+  "type": "module",
+  "dependencies": { "playwright": "1.65.2" }
+}
